@@ -13,8 +13,11 @@ output:
   base-url: https://raw.githubusercontent.com/shinycheng/rules/main/dist/surge/
   update-interval: 86400
 rules:
+- rule: AND,((SUBNET,ROUTER:192.168.31.254),(DOMAIN-SUFFIX,lan)),DIRECT
+  comment: 本地 / 局域网：在家（网关 192.168.31.254）直连，在外通过 Ponte 经 Mac mini 访问家里
+- rule: DOMAIN-SUFFIX,lan,DEVICE:MACMINI
+- rule: AND,((SUBNET,ROUTER:192.168.31.254),(IP-CIDR,192.168.31.0/24,no-resolve)),DIRECT
 - rule: IP-CIDR,192.168.31.0/24,DEVICE:MACMINI,no-resolve
-  comment: 本地 / 局域网
 - rule: RULE-SET,LAN,DIRECT,extended-matching,no-resolve
 - name: Reject
   policy: REJECT-NO-DROP
@@ -23,7 +26,10 @@ rules:
   - pre-matching
   sources:
   - laobanbiefangcu:rule/Surge/Reject/Reject.list
-  comment: 广告拦截
+  # 上游这条会拒绝所有发往 5222 端口的连接，WhatsApp 主连接用的就是 5222
+  exclude:
+  - DEST-PORT,5222
+  comment: 拦截
 - name: DouYin
   policy: DIRECT
   options:

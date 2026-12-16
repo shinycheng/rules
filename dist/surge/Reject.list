@@ -1,10 +1,9 @@
 # NAME: Reject
 # POLICY: REJECT-NO-DROP
 # SOURCE: laobanbiefangcu:rule/Surge/Reject/Reject.list
-# DEST-PORT: 1
 # DOMAIN: 3
 # IP-CIDR: 45
-# TOTAL: 49
+# TOTAL: 48
 # 由 scripts/build.py 自动生成，请勿手动修改；改 sources.yaml 或 local/
 DOMAIN,app.chat.xiaomi.net
 DOMAIN,msmp.abchina.com.cn
@@ -54,4 +53,3 @@ IP-CIDR,39.155.151.214/31,no-resolve
 IP-CIDR,39.156.81.172/31,no-resolve
 IP-CIDR,58.83.177.220/32,no-resolve
 IP-CIDR,58.83.177.235/32,no-resolve
-DEST-PORT,5222
