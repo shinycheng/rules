@@ -1,0 +1,11 @@
+# NAME: Tinder
+# POLICY: Tinder
+# SOURCE: local:Tinder.list
+# DOMAIN: 1
+# DOMAIN-SUFFIX: 3
+# TOTAL: 4
+# 由 scripts/build.py 自动生成，请勿手动修改；改 sources.yaml 或 local/
+DOMAIN,tinder-api.arkoselabs.com
+DOMAIN-SUFFIX,gotinder.com
+DOMAIN-SUFFIX,tinder.com
+DOMAIN-SUFFIX,tinderpressroom.com

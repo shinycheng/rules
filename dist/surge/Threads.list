@@ -1,0 +1,8 @@
+# NAME: Threads
+# POLICY: Threads
+# SOURCE: local:Threads.list
+# DOMAIN-SUFFIX: 2
+# TOTAL: 2
+# 由 scripts/build.py 自动生成，请勿手动修改；改 sources.yaml 或 local/
+DOMAIN-SUFFIX,threads.com
+DOMAIN-SUFFIX,threads.net

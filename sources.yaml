@@ -1,0 +1,347 @@
+# 规则源清单：rules 的顺序就是 Surge [Rule] 段的匹配顺序（先匹配先生效）
+# - 带 sources 的条目会合并成一个文件 dist/surge/<name>.list
+# - 只有策略相同且 options 相同的条目才能合并在一起，否则会改变分流结果
+# - sources 写法：<upstreams 里的别名>:<路径>，或 local:<文件名>（对应 local/ 目录）
+# - 想加自己的规则：写进 local/ 下的文件，再加到对应条目的 sources 里
+# - 想剔除上游的某条规则：在条目下加 exclude: [ 'DOMAIN-SUFFIX,facebook.com' ]
+upstreams:
+  laobanbiefangcu: https://raw.githubusercontent.com/laobanbiefangcu/ios_rule_script/master/
+  conbbyn: https://raw.githubusercontent.com/conbbyn/ios_rule_script/master/
+  getsomefries: https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/
+output:
+  dir: dist/surge
+  base-url: https://raw.githubusercontent.com/shinycheng/rules/main/dist/surge/
+  update-interval: 86400
+rules:
+- rule: IP-CIDR,192.168.31.0/24,DEVICE:MACMINI,no-resolve
+  comment: 本地 / 局域网
+- rule: RULE-SET,LAN,DIRECT,extended-matching,no-resolve
+- name: Reject
+  policy: REJECT-NO-DROP
+  options:
+  - extended-matching
+  - pre-matching
+  sources:
+  - laobanbiefangcu:rule/Surge/Reject/Reject.list
+  comment: 广告拦截
+- name: DouYin
+  policy: DIRECT
+  options:
+  - extended-matching
+  sources:
+  - laobanbiefangcu:rule/Surge/DouYin/DouYin.list
+  comment: 抖音直连
+- name: AI
+  policy: 人工智能
+  options: []
+  sources:
+  - laobanbiefangcu:rule/Surge/OpenAI/OpenAI.list
+  - conbbyn:rule/Surge/Claude/Claude.list
+  - conbbyn:rule/Surge/Copilot/Copilot.list
+  - conbbyn:rule/Surge/Gemini/Gemini.list
+  - laobanbiefangcu:rule/Surge/AI/AI.list
+  comment: 人工智能
+- name: PrivateTracker
+  policy: PT下载
+  options: []
+  sources:
+  - laobanbiefangcu:rule/Surge/PrivateTracker/PrivateTracker.list
+  comment: PT 下载
+- name: TikTok
+  policy: 国外抖音
+  options:
+  - extended-matching
+  sources:
+  - local:TikTok.list
+  comment: 国外抖音（需放在抖音直连之后，因其包含 snssdk.com 等抖音共用域名）
+- name: Twitter
+  policy: 推特
+  options:
+  - extended-matching
+  sources:
+  - conbbyn:rule/Surge/Twitter/Twitter.list
+  comment: 推特
+- name: Instagram
+  policy: Instagram
+  options:
+  - extended-matching
+  sources:
+  - conbbyn:rule/Surge/Instagram/Instagram.list
+  comment: Instagram
+- name: Threads
+  policy: Threads
+  options:
+  - extended-matching
+  sources:
+  - local:Threads.list
+  comment: Threads
+- name: WhatsApp
+  policy: WhatsApp
+  options:
+  - extended-matching
+  sources:
+  - conbbyn:rule/Surge/Whatsapp/Whatsapp.list
+  comment: WhatsApp
+- name: Facebook
+  policy: 脸书
+  options:
+  - extended-matching
+  sources:
+  - local:Facebook.list
+  comment: 脸书
+- name: Tinder
+  policy: Tinder
+  options:
+  - extended-matching
+  sources:
+  - local:Tinder.list
+  comment: Tinder
+- name: YouTube
+  policy: 油管视频
+  options: []
+  sources:
+  - conbbyn:rule/Surge/YouTubeMusic/YouTubeMusic.list
+  - conbbyn:rule/Surge/YouTube/YouTube.list
+  comment: 油管视频
+- name: Streaming
+  policy: 环球影视
+  options: []
+  sources:
+  - laobanbiefangcu:rule/Surge/MovieTV/MovieTV.list
+  - conbbyn:rule/Surge/Netflix/Netflix.list
+  - conbbyn:rule/Surge/Disney/Disney.list
+  - conbbyn:rule/Surge/IMDB/IMDB.list
+  - conbbyn:rule/Surge/Tmdb/Tmdb.list
+  - conbbyn:rule/Surge/Bahamut/Bahamut.list
+  - conbbyn:rule/Surge/AppleTV/AppleTV.list
+  - conbbyn:rule/Surge/BBC/BBC.list
+  - conbbyn:rule/Surge/DAZN/DAZN.list
+  - conbbyn:rule/Surge/DiscoveryPlus/DiscoveryPlus.list
+  - conbbyn:rule/Surge/TVB/TVB.list
+  - conbbyn:rule/Surge/EncoreTVB/EncoreTVB.list
+  - conbbyn:rule/Surge/FOXNOW/FOXNOW.list
+  - conbbyn:rule/Surge/FOXPlus/FOXPlus.list
+  - conbbyn:rule/Surge/Fox/Fox.list
+  - laobanbiefangcu:rule/Surge/Max/Max.list
+  - conbbyn:rule/Surge/Hulu/Hulu.list
+  - conbbyn:rule/Surge/HuluJP/HuluJP.list
+  - conbbyn:rule/Surge/HuluUSA/HuluUSA.list
+  - conbbyn:rule/Surge/JOOX/JOOX.list
+  - conbbyn:rule/Surge/KKBOX/KKBOX.list
+  - conbbyn:rule/Surge/KKTV/KKTV.list
+  - conbbyn:rule/Surge/LineTV/LineTV.list
+  - conbbyn:rule/Surge/myTVSUPER/myTVSUPER.list
+  - conbbyn:rule/Surge/PandoraTV/PandoraTV.list
+  - conbbyn:rule/Surge/PBS/PBS.list
+  - conbbyn:rule/Surge/ViuTV/ViuTV.list
+  - conbbyn:rule/Surge/AbemaTV/AbemaTV.list
+  - conbbyn:rule/Surge/AmazonPrimeVideo/AmazonPrimeVideo.list
+  comment: 环球影视
+- name: Music
+  policy: 无损音乐
+  options: []
+  sources:
+  - conbbyn:rule/Surge/Spotify/Spotify.list
+  - conbbyn:rule/Surge/TIDAL/TIDAL.list
+  - conbbyn:rule/Surge/Qobuz/Qobuz.list
+  - conbbyn:rule/Surge/Pandora/Pandora.list
+  - conbbyn:rule/Surge/SoundCloud/SoundCloud.list
+  comment: 无损音乐
+- name: Telegram
+  policy: 电报信息
+  options: []
+  sources:
+  - conbbyn:rule/Surge/Telegram/Telegram.list
+  comment: 电报信息
+- name: Apple
+  policy: 苹果服务
+  options: []
+  sources:
+  - conbbyn:rule/Surge/AppleMusic/AppleMusic.list
+  - conbbyn:rule/Surge/Apple/Apple_All.list
+  - conbbyn:rule/Surge/AppStore/AppStore.list
+  - conbbyn:rule/Surge/iCloud/iCloud.list
+  - conbbyn:rule/Surge/SystemOTA/SystemOTA.list
+  - conbbyn:rule/Surge/AppleID/AppleID.list
+  - conbbyn:rule/Surge/TestFlight/TestFlight.list
+  - conbbyn:rule/Surge/AppleMail/AppleMail.list
+  - conbbyn:rule/Surge/AppleNews/AppleNews.list
+  - conbbyn:rule/Surge/AppleFirmware/AppleFirmware.list
+  - conbbyn:rule/Surge/AppleHardware/AppleHardware.list
+  - conbbyn:rule/Surge/AppleDaily/AppleDaily.list
+  - conbbyn:rule/Surge/AppleDev/AppleDev.list
+  - conbbyn:rule/Surge/AppleMedia/AppleMedia.list
+  - conbbyn:rule/Surge/FitnessPlus/FitnessPlus.list
+  - conbbyn:rule/Surge/Siri/Siri.list
+  - conbbyn:rule/Surge/AppleProxy/AppleProxy.list
+  - conbbyn:rule/Surge/Beats/Beats.list
+  comment: 苹果服务
+- name: GameCN
+  policy: DIRECT
+  options: []
+  sources:
+  - conbbyn:rule/Surge/Game/TencentLoLMobile/TencentLoLMobile.list
+  - conbbyn:rule/Surge/Game/GameDownloadCN/GameDownloadCN.list
+  comment: 数字游戏（含国内游戏直连）
+- name: Game
+  policy: 数字游戏
+  options: []
+  sources:
+  - laobanbiefangcu:rule/Surge/Steam/Steam.list
+  - laobanbiefangcu:rule/Surge/SteamCN/SteamCN.list
+  - conbbyn:rule/Surge/Game/Game.list
+  - conbbyn:rule/Surge/Blizzard/Blizzard.list
+  - conbbyn:rule/Surge/Rockstar/Rockstar.list
+  - conbbyn:rule/Surge/PlayStation/PlayStation.list
+  - conbbyn:rule/Surge/Epic/Epic.list
+  - conbbyn:rule/Surge/WildRift/WildRift.list
+  - conbbyn:rule/Surge/Supercell/Supercell.list
+  - conbbyn:rule/Surge/EA/EA.list
+  - conbbyn:rule/Surge/Garena/Garena.list
+  - conbbyn:rule/Surge/Gog/Gog.list
+  - conbbyn:rule/Surge/HoYoverse/HoYoverse.list
+  - conbbyn:rule/Surge/Game/Assassin'sCreed-Origins/Assassin'sCreed-Origins.list
+  - conbbyn:rule/Surge/NGA/NGA.list
+  - conbbyn:rule/Surge/Game/GameDownload/GameDownload.list
+  - conbbyn:rule/Surge/Sony/Sony.list
+  - conbbyn:rule/Surge/Xbox/Xbox.list
+- name: Speedtest
+  policy: 测速软件
+  options: []
+  sources:
+  - conbbyn:rule/Surge/Speedtest/Speedtest.list
+  comment: 测速软件
+- name: Finance
+  policy: 金融交易
+  options: []
+  sources:
+  - conbbyn:rule/Surge/PayPal/PayPal.list
+  - laobanbiefangcu:rule/Surge/Crypto/Crypto.list
+  comment: 金融交易
+- name: Microsoft
+  policy: 微软服务
+  options: []
+  sources:
+  - conbbyn:rule/Surge/Microsoft/Microsoft.list
+  - conbbyn:rule/Surge/MicrosoftEdge/MicrosoftEdge.list
+  - conbbyn:rule/Surge/OneDrive/OneDrive.list
+  - conbbyn:rule/Surge/Bing/Bing.list
+  - conbbyn:rule/Surge/Teams/Teams.list
+  - conbbyn:rule/Surge/Intel/Intel.list
+  comment: 微软服务
+- name: Google
+  policy: 谷歌服务
+  options: []
+  sources:
+  - conbbyn:rule/Surge/Google/Google.list
+  - conbbyn:rule/Surge/GoogleDrive/GoogleDrive.list
+  - conbbyn:rule/Surge/GoogleVoice/GoogleVoice.list
+  - conbbyn:rule/Surge/Chromecast/Chromecast.list
+  - conbbyn:rule/Surge/GoogleFCM/GoogleFCM.list
+  - conbbyn:rule/Surge/GoogleEarth/GoogleEarth.list
+  comment: 谷歌服务
+- name: Global
+  policy: 节点选择
+  options: []
+  sources:
+  - conbbyn:rule/Surge/GitHub/GitHub.list
+  - conbbyn:rule/Surge/Discord/Discord.list
+  - conbbyn:rule/Surge/Docker/Docker.list
+  - conbbyn:rule/Surge/Rarbg/Rarbg.list
+  - conbbyn:rule/Surge/LastFM/LastFM.list
+  - conbbyn:rule/Surge/Scholar/Scholar.list
+  - conbbyn:rule/Surge/Wikimedia/Wikimedia.list
+  - laobanbiefangcu:rule/Surge/Porn/Porn.list
+  - conbbyn:rule/Surge/Ubuntu/Ubuntu.list
+  - conbbyn:rule/Surge/Reddit/Reddit.list
+  - conbbyn:rule/Surge/Adobe/Adobe.list
+  - laobanbiefangcu:rule/Surge/Proxy/Proxy.list
+  comment: 其他国外服务
+- name: ChinaDirect
+  policy: 全球直连
+  options: []
+  sources:
+  - conbbyn:rule/Surge/12306/12306.list
+  - conbbyn:rule/Surge/KugouKuwo/KugouKuwo.list
+  - src: conbbyn:rule/Surge/Alibaba/Alibaba_Domain.list
+    format: domain-set
+  - conbbyn:rule/Surge/Baidu/Baidu.list
+  - conbbyn:rule/Surge/BaiDuTieBa/BaiDuTieBa.list
+  - conbbyn:rule/Surge/iQIYI/iQIYI.list
+  - conbbyn:rule/Surge/LeTV/LeTV.list
+  - conbbyn:rule/Surge/MOOMusic/MOOMusic.list
+  - conbbyn:rule/Surge/NetEaseMusic/NetEaseMusic.list
+  - conbbyn:rule/Surge/NetEase/NetEase.list
+  - conbbyn:rule/Surge/TencentVideo/TencentVideo.list
+  - conbbyn:rule/Surge/Tencent/Tencent.list
+  - conbbyn:rule/Surge/Youku/Youku.list
+  - conbbyn:rule/Surge/WeTV/WeTV.list
+  - conbbyn:rule/Surge/ABC/ABC.list
+  comment: 国内直连
+- name: ChinaApps
+  policy: DIRECT
+  options: []
+  sources:
+  - conbbyn:rule/Surge/CCTV/CCTV.list
+  - conbbyn:rule/Surge/DingTalk/DingTalk.list
+  - conbbyn:rule/Surge/Hupu/Hupu.list
+  - conbbyn:rule/Surge/AliPay/AliPay.list
+  - conbbyn:rule/Surge/DouBan/DouBan.list
+  - conbbyn:rule/Surge/GaoDe/GaoDe.list
+  - conbbyn:rule/Surge/JingDong/JingDong.list
+  - conbbyn:rule/Surge/MeiTuan/MeiTuan.list
+- name: Sina
+  policy: 全球直连
+  options: []
+  sources:
+  - conbbyn:rule/Surge/Sina/Sina.list
+- name: SMZDM-Weibo
+  policy: DIRECT
+  options: []
+  sources:
+  - conbbyn:rule/Surge/SMZDM/SMZDM.list
+  - conbbyn:rule/Surge/Weibo/Weibo.list
+- name: BiliBili
+  policy: 全球直连
+  options: []
+  sources:
+  - conbbyn:rule/Surge/BiliBili/BiliBili.list
+- name: WeChat
+  policy: DIRECT
+  options: []
+  sources:
+  - conbbyn:rule/Surge/WeChat/WeChat.list
+- name: ChinaMedia
+  policy: 全球直连
+  options: []
+  sources:
+  - conbbyn:rule/Surge/ChinaMedia/ChinaMedia.list
+- name: Pinduoduo
+  policy: DIRECT
+  options: []
+  sources:
+  - conbbyn:rule/Surge/Pinduoduo/Pinduoduo.list
+- name: XiaoMi
+  policy: 全球直连
+  options: []
+  sources:
+  - conbbyn:rule/Surge/XiaoMi/XiaoMi.list
+- name: ByteDance
+  policy: 全球直连
+  options:
+  - extended-matching
+  sources:
+  - conbbyn:rule/Surge/ByteDance/ByteDance.list
+- name: Direct
+  policy: 全球直连
+  options: []
+  sources:
+  - laobanbiefangcu:rule/Surge/Direct/Direct.list
+- name: ChinaASN
+  policy: DIRECT
+  options: []
+  sources:
+  - getsomefries:ruleset/ASN.China.list
+  comment: 收尾
+- rule: GEOIP,CN,DIRECT
+- rule: FINAL,漏网之鱼,dns-failed

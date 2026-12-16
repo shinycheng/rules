@@ -1,0 +1,14 @@
+# NAME: Speedtest
+# POLICY: 测速软件
+# SOURCE: conbbyn:rule/Surge/Speedtest/Speedtest.list
+# DOMAIN-KEYWORD: 1
+# DOMAIN-SUFFIX: 4
+# USER-AGENT: 1
+# TOTAL: 6
+# 由 scripts/build.py 自动生成，请勿手动修改；改 sources.yaml 或 local/
+DOMAIN-SUFFIX,fast.com
+DOMAIN-SUFFIX,ooklaserver.net
+DOMAIN-SUFFIX,speed.cloudflare.com
+DOMAIN-SUFFIX,speed.dler.io
+DOMAIN-KEYWORD,speedtest
+USER-AGENT,SpeedTest*

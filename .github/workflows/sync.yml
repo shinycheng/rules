@@ -1,0 +1,72 @@
+name: Sync rules
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # 每 6 小时（UTC）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - sources.yaml
+      - local/**
+      - scripts/**
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Build
+        run: python scripts/build.py
+
+      - name: Verify (merged lists must route exactly like the separate sources)
+        run: python scripts/verify.py
+
+      - name: Commit changes
+        run: |
+          git add dist
+          if git diff --cached --quiet; then
+            echo "No rule changes."
+            exit 0
+          fi
+          summary=$(git diff --cached --numstat dist | awk '{printf "%s: +%s -%s\n", $3, $1, $2}')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync upstream rules" -m "$summary"
+          git push
+
+      - name: Report problems as an issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body=""
+          if [ "${{ job.status }}" != "success" ]; then
+            body="同步任务失败：${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"$'\n\n'
+            [ -f verify-report.md ] && body+="$(head -c 60000 verify-report.md)"
+          elif grep -q "^## Warnings" build-report.md 2>/dev/null; then
+            body="$(sed -n '/^## Warnings/,$p' build-report.md)"
+          fi
+          [ -z "$body" ] && exit 0
+          gh label create sync-warning --color D93F0B --force >/dev/null
+          num=$(gh issue list --label sync-warning --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "$body"
+          else
+            gh issue create --title "规则同步异常" --label sync-warning --body "$body"
+          fi

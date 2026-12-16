@@ -1,0 +1,31 @@
+# NAME: YouTube
+# POLICY: 油管视频
+# SOURCE: conbbyn:rule/Surge/YouTubeMusic/YouTubeMusic.list
+# SOURCE: conbbyn:rule/Surge/YouTube/YouTube.list
+# DOMAIN-KEYWORD: 1
+# DOMAIN-SUFFIX: 9
+# IP-CIDR: 2
+# IP-CIDR6: 1
+# USER-AGENT: 7
+# TOTAL: 20
+# 由 scripts/build.py 自动生成，请勿手动修改；改 sources.yaml 或 local/
+DOMAIN-SUFFIX,ggpht.cn
+DOMAIN-SUFFIX,ggpht.com
+DOMAIN-SUFFIX,googlevideo.com
+DOMAIN-SUFFIX,gvt1.com
+DOMAIN-SUFFIX,gvt2.com
+DOMAIN-SUFFIX,video.google.com
+DOMAIN-SUFFIX,youtu.be
+DOMAIN-SUFFIX,yt.be
+DOMAIN-SUFFIX,ytimg.com
+DOMAIN-KEYWORD,youtube
+IP-CIDR,172.110.32.0/21,no-resolve
+IP-CIDR,216.73.80.0/20,no-resolve
+IP-CIDR6,2620:120:e000::/40,no-resolve
+USER-AGENT,*YouTubeMusic*
+USER-AGENT,*com.google.ios.youtubemusic*
+USER-AGENT,*youtube*
+USER-AGENT,YouTube*
+USER-AGENT,YouTubeMusic*
+USER-AGENT,com.google.ios.youtube*
+USER-AGENT,com.google.ios.youtubemusic*

@@ -1,0 +1,68 @@
+# NAME: Music
+# POLICY: 无损音乐
+# SOURCE: conbbyn:rule/Surge/Spotify/Spotify.list
+# SOURCE: conbbyn:rule/Surge/TIDAL/TIDAL.list
+# SOURCE: conbbyn:rule/Surge/Qobuz/Qobuz.list
+# SOURCE: conbbyn:rule/Surge/Pandora/Pandora.list
+# SOURCE: conbbyn:rule/Surge/SoundCloud/SoundCloud.list
+# DOMAIN-KEYWORD: 1
+# DOMAIN-SUFFIX: 43
+# IP-CIDR: 4
+# PROCESS-NAME: 1
+# USER-AGENT: 5
+# TOTAL: 54
+# 由 scripts/build.py 自动生成，请勿手动修改；改 sources.yaml 或 local/
+DOMAIN-SUFFIX,cobeuz.fr
+DOMAIN-SUFFIX,cobuz.fr
+DOMAIN-SUFFIX,cobuzz.fr
+DOMAIN-SUFFIX,kobuz.fr
+DOMAIN-SUFFIX,p-cdn.us
+DOMAIN-SUFFIX,pandora.com
+DOMAIN-SUFFIX,pscdn.co
+DOMAIN-SUFFIX,qobuz.at
+DOMAIN-SUFFIX,qobuz.be
+DOMAIN-SUFFIX,qobuz.biz
+DOMAIN-SUFFIX,qobuz.ca
+DOMAIN-SUFFIX,qobuz.ch
+DOMAIN-SUFFIX,qobuz.co.uk
+DOMAIN-SUFFIX,qobuz.com
+DOMAIN-SUFFIX,qobuz.de
+DOMAIN-SUFFIX,qobuz.eu
+DOMAIN-SUFFIX,qobuz.fi
+DOMAIN-SUFFIX,qobuz.fr
+DOMAIN-SUFFIX,qobuz.gr
+DOMAIN-SUFFIX,qobuz.hk
+DOMAIN-SUFFIX,qobuz.info
+DOMAIN-SUFFIX,qobuz.it
+DOMAIN-SUFFIX,qobuz.lt
+DOMAIN-SUFFIX,qobuz.lu
+DOMAIN-SUFFIX,qobuz.net
+DOMAIN-SUFFIX,qobuz.org
+DOMAIN-SUFFIX,qobuz.pl
+DOMAIN-SUFFIX,qobuz.ro
+DOMAIN-SUFFIX,qobuz.se
+DOMAIN-SUFFIX,qobuz.tv
+DOMAIN-SUFFIX,qobuz.us
+DOMAIN-SUFFIX,quobuz.com
+DOMAIN-SUFFIX,quobuz.fr
+DOMAIN-SUFFIX,scdn.co
+DOMAIN-SUFFIX,sndcdn.com
+DOMAIN-SUFFIX,soundcloud.com
+DOMAIN-SUFFIX,spoti.fi
+DOMAIN-SUFFIX,spotilocal.com
+DOMAIN-SUFFIX,static-qobuz.com
+DOMAIN-SUFFIX,tidal-cms.s3.amazonaws.com
+DOMAIN-SUFFIX,tidal.com
+DOMAIN-SUFFIX,tidalhifi.com
+DOMAIN-SUFFIX,wimpmusic.com
+DOMAIN-KEYWORD,spotify
+IP-CIDR,104.154.127.126/32,no-resolve
+IP-CIDR,35.186.224.47/32,no-resolve
+IP-CIDR,52.211.1.180/32,no-resolve
+IP-CIDR,99.81.97.56/32,no-resolve
+PROCESS-NAME,com.spotify.music
+USER-AGENT,Pandora*
+USER-AGENT,SoundCloud*
+USER-AGENT,Spotify*
+USER-AGENT,TIDAL*
+USER-AGENT,TIDAL*dia

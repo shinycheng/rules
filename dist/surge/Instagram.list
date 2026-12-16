@@ -1,0 +1,9 @@
+# NAME: Instagram
+# POLICY: Instagram
+# SOURCE: conbbyn:rule/Surge/Instagram/Instagram.list
+# DOMAIN-KEYWORD: 1
+# DOMAIN-SUFFIX: 1
+# TOTAL: 2
+# 由 scripts/build.py 自动生成，请勿手动修改；改 sources.yaml 或 local/
+DOMAIN-SUFFIX,instagr.am
+DOMAIN-KEYWORD,instagram

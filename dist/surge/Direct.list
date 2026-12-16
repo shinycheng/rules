@@ -1,0 +1,104 @@
+# NAME: Direct
+# POLICY: 全球直连
+# SOURCE: laobanbiefangcu:rule/Surge/Direct/Direct.list
+# DOMAIN: 3
+# DOMAIN-KEYWORD: 10
+# DOMAIN-SUFFIX: 77
+# IP-CIDR: 5
+# TOTAL: 95
+# 由 scripts/build.py 自动生成，请勿手动修改；改 sources.yaml 或 local/
+DOMAIN,api.cloudflare.com
+DOMAIN,fwa.lifesizecloud.com
+DOMAIN,tls-desktop.dingtalk.com
+DOMAIN-SUFFIX,07c06051-81fd-4aa4-a94e-a0860315df8f.org
+DOMAIN-SUFFIX,114837322.xyz
+DOMAIN-SUFFIX,163cdn-ai.net
+DOMAIN-SUFFIX,22b74943-12ad-47f4-b705-f2defb6ffea0.org
+DOMAIN-SUFFIX,2338023.xyz
+DOMAIN-SUFFIX,233netpro.com
+DOMAIN-SUFFIX,266nets.com
+DOMAIN-SUFFIX,2bxiaoxin.top
+DOMAIN-SUFFIX,37ccys.uk
+DOMAIN-SUFFIX,666886.xyz
+DOMAIN-SUFFIX,6isthe6.org
+DOMAIN-SUFFIX,817817.xyz
+DOMAIN-SUFFIX,880606.xyz
+DOMAIN-SUFFIX,886008.xyz
+DOMAIN-SUFFIX,911-gt3-rs.com
+DOMAIN-SUFFIX,acl4.ssr
+DOMAIN-SUFFIX,adguard.com
+DOMAIN-SUFFIX,amazon.cn
+DOMAIN-SUFFIX,anytlsnode.top
+DOMAIN-SUFFIX,api.madrabbit.cf
+DOMAIN-SUFFIX,apt-agent.org
+DOMAIN-SUFFIX,array2026.com
+DOMAIN-SUFFIX,aws-agent.net
+DOMAIN-SUFFIX,bambs.cc
+DOMAIN-SUFFIX,bibliotik.me
+DOMAIN-SUFFIX,brokenstones.is
+DOMAIN-SUFFIX,chiphell.com
+DOMAIN-SUFFIX,cloud-nodes.com
+DOMAIN-SUFFIX,cmscc.cc
+DOMAIN-SUFFIX,cn2gias.uk
+DOMAIN-SUFFIX,ctemanufushi.org
+DOMAIN-SUFFIX,dickaws.top
+DOMAIN-SUFFIX,dickservice.top
+DOMAIN-SUFFIX,digital-nvme.com
+DOMAIN-SUFFIX,eixcloud.com
+DOMAIN-SUFFIX,fjk.wtf
+DOMAIN-SUFFIX,forentier.org
+DOMAIN-SUFFIX,fualta.org
+DOMAIN-SUFFIX,gazellegames.net
+DOMAIN-SUFFIX,hust.edu.cn
+DOMAIN-SUFFIX,hw004nat-24.inkcdn.cc
+DOMAIN-SUFFIX,hw004nat-24.inkisp.com
+DOMAIN-SUFFIX,ip.sb
+DOMAIN-SUFFIX,ip6-localhost
+DOMAIN-SUFFIX,ip6-loopback
+DOMAIN-SUFFIX,ipinfo.io
+DOMAIN-SUFFIX,ipw.cn
+DOMAIN-SUFFIX,iyuu.cn
+DOMAIN-SUFFIX,johngeltt.com
+DOMAIN-SUFFIX,keepup.ltd
+DOMAIN-SUFFIX,lenovo.com
+DOMAIN-SUFFIX,letsencrypt.org
+DOMAIN-SUFFIX,linkcubecloud.org
+DOMAIN-SUFFIX,local
+DOMAIN-SUFFIX,localhost
+DOMAIN-SUFFIX,lovehd.de
+DOMAIN-SUFFIX,moei.ml
+DOMAIN-SUFFIX,myanonamouse.net
+DOMAIN-SUFFIX,nokachishikimikika.xyz
+DOMAIN-SUFFIX,onlyme.top
+DOMAIN-SUFFIX,onon.top
+DOMAIN-SUFFIX,oxox.top
+DOMAIN-SUFFIX,plex.tv
+DOMAIN-SUFFIX,privado.io
+DOMAIN-SUFFIX,solidigm-zxcv.com
+DOMAIN-SUFFIX,st8.one
+DOMAIN-SUFFIX,todesk.com
+DOMAIN-SUFFIX,u53e3.com
+DOMAIN-SUFFIX,vencyn1715.asia
+DOMAIN-SUFFIX,wmuu.de
+DOMAIN-SUFFIX,xn--yetu23ca.cn
+DOMAIN-SUFFIX,xns.one
+DOMAIN-SUFFIX,yingzisub.com
+DOMAIN-SUFFIX,ypojie.com
+DOMAIN-SUFFIX,yuyan.vin
+DOMAIN-SUFFIX,zimuku.vip
+DOMAIN-SUFFIX,zukutotokilukushi.xyz
+DOMAIN-KEYWORD,aria2
+DOMAIN-KEYWORD,assrt
+DOMAIN-KEYWORD,heiyan
+DOMAIN-KEYWORD,hupu
+DOMAIN-KEYWORD,ipv4
+DOMAIN-KEYWORD,ipv6
+DOMAIN-KEYWORD,link-ai
+DOMAIN-KEYWORD,smtp
+DOMAIN-KEYWORD,subhd
+DOMAIN-KEYWORD,zmk
+IP-CIDR,120.24.37.151/32,no-resolve
+IP-CIDR,175.178.199.230/32,no-resolve
+IP-CIDR,38.22.94.0/22,no-resolve
+IP-CIDR,45.88.194.149/32,no-resolve
+IP-CIDR,47.102.42.80/32,no-resolve

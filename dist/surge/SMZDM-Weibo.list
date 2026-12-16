@@ -1,0 +1,18 @@
+# NAME: SMZDM-Weibo
+# POLICY: DIRECT
+# SOURCE: conbbyn:rule/Surge/SMZDM/SMZDM.list
+# SOURCE: conbbyn:rule/Surge/Weibo/Weibo.list
+# DOMAIN-KEYWORD: 1
+# DOMAIN-SUFFIX: 9
+# TOTAL: 10
+# 由 scripts/build.py 自动生成，请勿手动修改；改 sources.yaml 或 local/
+DOMAIN-SUFFIX,faxianpindao.com
+DOMAIN-SUFFIX,quaolai.com
+DOMAIN-SUFFIX,smzdm.com
+DOMAIN-SUFFIX,smzdmimg.com
+DOMAIN-SUFFIX,valueq-sea.com
+DOMAIN-SUFFIX,wanwuzhinan.com
+DOMAIN-SUFFIX,zdm.net
+DOMAIN-SUFFIX,zdmimg.com
+DOMAIN-SUFFIX,zhidemai.com
+DOMAIN-KEYWORD,weibo
