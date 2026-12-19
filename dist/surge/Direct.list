@@ -1,13 +1,12 @@
 # NAME: Direct
 # POLICY: 全球直连
 # SOURCE: laobanbiefangcu:rule/Surge/Direct/Direct.list
-# DOMAIN: 3
+# DOMAIN: 2
 # DOMAIN-KEYWORD: 10
-# DOMAIN-SUFFIX: 77
+# DOMAIN-SUFFIX: 72
 # IP-CIDR: 5
-# TOTAL: 95
+# TOTAL: 89
 # 由 scripts/build.py 自动生成，请勿手动修改；改 sources.yaml 或 local/
-DOMAIN,api.cloudflare.com
 DOMAIN,fwa.lifesizecloud.com
 DOMAIN,tls-desktop.dingtalk.com
 DOMAIN-SUFFIX,07c06051-81fd-4aa4-a94e-a0860315df8f.org
@@ -27,15 +26,12 @@ DOMAIN-SUFFIX,886008.xyz
 DOMAIN-SUFFIX,911-gt3-rs.com
 DOMAIN-SUFFIX,acl4.ssr
 DOMAIN-SUFFIX,adguard.com
-DOMAIN-SUFFIX,amazon.cn
 DOMAIN-SUFFIX,anytlsnode.top
 DOMAIN-SUFFIX,api.madrabbit.cf
 DOMAIN-SUFFIX,apt-agent.org
 DOMAIN-SUFFIX,array2026.com
 DOMAIN-SUFFIX,aws-agent.net
 DOMAIN-SUFFIX,bambs.cc
-DOMAIN-SUFFIX,bibliotik.me
-DOMAIN-SUFFIX,brokenstones.is
 DOMAIN-SUFFIX,chiphell.com
 DOMAIN-SUFFIX,cloud-nodes.com
 DOMAIN-SUFFIX,cmscc.cc
@@ -48,7 +44,6 @@ DOMAIN-SUFFIX,eixcloud.com
 DOMAIN-SUFFIX,fjk.wtf
 DOMAIN-SUFFIX,forentier.org
 DOMAIN-SUFFIX,fualta.org
-DOMAIN-SUFFIX,gazellegames.net
 DOMAIN-SUFFIX,hust.edu.cn
 DOMAIN-SUFFIX,hw004nat-24.inkcdn.cc
 DOMAIN-SUFFIX,hw004nat-24.inkisp.com
@@ -67,7 +62,6 @@ DOMAIN-SUFFIX,local
 DOMAIN-SUFFIX,localhost
 DOMAIN-SUFFIX,lovehd.de
 DOMAIN-SUFFIX,moei.ml
-DOMAIN-SUFFIX,myanonamouse.net
 DOMAIN-SUFFIX,nokachishikimikika.xyz
 DOMAIN-SUFFIX,onlyme.top
 DOMAIN-SUFFIX,onon.top
